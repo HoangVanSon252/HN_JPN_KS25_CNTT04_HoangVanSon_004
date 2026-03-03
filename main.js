@@ -119,15 +119,17 @@ const updateInformation = (menu) => {
 
 const deleteGame = (menu) => {
   const name = prompt("Nhập tên muốn xóa");
-  const checkName = menu.find((el, index) => {
-    el.name === name;
-  });
-  if (checkName) {
-    const comfirm = prompt(
-      "chắc chắn muốn xóa game hay không(yes/no)",
-    ).toLowerCase;
-    if (comfirm === "yes") {
-      menu.splice(menu[index], 1);
+  const checkName = menu.findIndex((el) => el.name === name);
+
+  if (checkName !== -1) {
+    const confirmDelete = prompt(
+      "Bạn có chắc chắn muốn xóa game không? (yes/no)",
+    ).toLowerCase();
+
+    if (confirmDelete === "yes") {
+      // Sửa: Truyền chỉ số index vào splice
+      menu.splice(checkName, 1);
+      alert("Đã xóa game thành công!");
     } else {
       alert("Game sẽ không bị xoá khỏi cửa hàng");
     }
@@ -135,7 +137,6 @@ const deleteGame = (menu) => {
     alert("Tên game không tồn tại");
   }
 };
-
 const upDatePublisher = (menu) => {
   const publisher = prompt("Nhập hãng muốn cập nhật");
   const checkPublisher = menus.findIndex((el) => el.publisher === publisher);
