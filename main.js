@@ -150,14 +150,16 @@ const upDatePublisher = (menu) => {
 };
 
 const searchGame = (menu) => {
-  const name = prompt("Nhập hãng muốn tìm");
-  const checkName = menus.findIndex((el) => el.name === name);
-  if (checkName !== -1) {
+  const name = prompt("Nhập tên game muốn tìm:");
+  const index = menu.findIndex((el) => el.name === name);
+
+  if (index !== -1) {
+    const game = menu[index];
     console.log(
-      `Game tim thay la ${menu[checkName].name}, Gia ${menu[checkName].price},Thuoc the loai ${menu[checkName].category}, do ${menu[checkName].publisher} `,
+      `Tìm thấy: ${game.name}, Giá: ${game.price}, Thể loại: ${game.category}, Hãng: ${game.publisher}`,
     );
   } else {
-    alert("không tồn tại");
+    alert("Không tồn tại game này trong hệ thống.");
   }
 };
 
