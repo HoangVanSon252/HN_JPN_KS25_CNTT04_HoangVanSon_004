@@ -159,7 +159,7 @@ const searchGame = (menu) => {
       `Tìm thấy: ${game.name}, Giá: ${game.price}, Thể loại: ${game.category}, Hãng: ${game.publisher}`,
     );
   } else {
-    alert("Không tồn tại game này trong hệ thống.");
+    alert("Không tồn tại game này trong hệ thống");
   }
 };
 
